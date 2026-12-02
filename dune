@@ -1,0 +1,5 @@
+; Keep warnings visible but not fatal while learning; dune's dev profile fails the build on them.
+(env
+ (dev
+  (flags
+   (:standard -warn-error -a))))

@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [[ $# -ne 1 ]]; then
+  echo "usage: ./new-day <day>" >&2
+  exit 1
+fi
+
+day=$((10#$1))
+dd=$(printf '%02d' "$day")
+year=${AOC_YEAR:-2026}
+code_dir="days/day$dd"
+data_dir="data/day$dd"
+
+if [[ -e $code_dir ]]; then
+  echo "$code_dir already exists" >&2
+  exit 1
+fi
+
+mkdir -p "$code_dir" "$data_dir"
+cp template/main.ml template/dune "$code_dir/"
+touch "$data_dir/example.txt"
+
+if [[ -n ${AOC_SESSION:-} ]]; then
+  curl -fsS -b "session=$AOC_SESSION" -A "${AOC_USER_AGENT:-aoc-ocaml new-day script}" \
+    "https://adventofcode.com/$year/day/$day/input" -o "$data_dir/input.txt"
+  echo "fetched $data_dir/input.txt"
+else
+  touch "$data_dir/input.txt"
+  echo "AOC_SESSION not set: paste your input into $data_dir/input.txt"
+fi
+
+echo "created $code_dir/main.ml; paste the puzzle's example into $data_dir/example.txt"
