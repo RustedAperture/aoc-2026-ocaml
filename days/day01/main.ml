@@ -1,6 +1,6 @@
 let parse input = input |> String.trim |> String.split_on_char '\n'
 
-let get_counts lines =
+let get_counts lines ab =
   let count = Hashtbl.create (List.length lines) in
   List.iter
     (fun line ->
@@ -10,18 +10,15 @@ let get_counts lines =
   count 
   |> Hashtbl.to_seq 
   |> List.of_seq 
+  |> List.sort (fun (_, a) (_, b) -> ab a b) 
+  |> List.take 3
+  |> List.fold_left (fun acc (line, _) -> acc * int_of_string line) 1
 
 let part1 input =
-  get_counts (parse input)
-  |> List.sort (fun (_, a) (_, b) -> compare b a) 
-  |> List.take 3
-  |> List.fold_left (fun acc (line, _) -> acc * int_of_string line) 1
+  get_counts (parse input) (fun a b -> compare b a)
 
 let part2 input =
-  get_counts (parse input)
-  |> List.sort (fun (_, a) (_, b) -> compare a b) 
-  |> List.take 3
-  |> List.fold_left (fun acc (line, _) -> acc * int_of_string line) 1
+  get_counts (parse input) (fun a b -> compare a b)
 
 let () =
   let input = In_channel.with_open_text Sys.argv.(1) In_channel.input_all in
