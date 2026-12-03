@@ -2,9 +2,9 @@
 set -euo pipefail
 
 if [[ $# -lt 1 ]]; then
-  echo "usage: ./run <day> [input|example]" >&2
+  echo "usage: ./run <day> [input|example] [1|2]" >&2
   exit 1
 fi
 
 dd=$(printf '%02d' "$((10#$1))")
-exec dune exec --display=quiet "./days/day$dd/main.exe" -- "data/day$dd/${2:-input}.txt"
+exec dune exec --display=quiet "./days/day$dd/main.exe" -- "data/day$dd/${2:-input}.txt" ${3:+"$3"}

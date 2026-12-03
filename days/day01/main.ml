@@ -14,7 +14,6 @@ output is the product of the three most common strings
 let part1 input =
   let lines = parse input in
   let count = Hashtbl.create (List.length lines) in
-  let multiply = ref 1 in
   List.iter
     (fun line ->
       let num = Hashtbl.find_opt count line |> Option.value ~default:0 in
@@ -25,8 +24,7 @@ let part1 input =
   |> List.of_seq 
   |> List.sort (fun (_, a) (_, b) -> compare b a) 
   |> List.take 3
-  |> List.iter (fun (line, _) -> multiply := !multiply * int_of_string line);
-  !multiply
+  |> List.fold_left (fun acc (line, _) -> acc * int_of_string line) 1
 
 (* 
 creates a function called main, which takes no arguments

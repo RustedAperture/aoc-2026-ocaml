@@ -3,6 +3,7 @@
 - [ ] `cd` in once and `direnv` loads the toolchain (OCaml, dune, ocaml-lsp, utop, ocamlformat)
 - [ ] Optional: `cp .env.example .env` and add your session cookie so inputs download themselves
 - [ ] Each day: `./new-day 3`, paste the example, `./run 3 example`, then `./run 3`
+- [ ] One part only: `./run 3 example 1` or `./run 3 input 2`
 
 ## Layout
 
