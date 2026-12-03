@@ -10,17 +10,12 @@ let moves next current =
   (((next) - (current) - 1 + (List.length colours)) mod (List.length colours)) + 1
 
 let total_moves list =
-  let next = ref 0 in
-  let current = ref 0 in
-  let total = ref 0 in
-  List.iter (
-    fun line -> 
-      next := get_index line colours;
-      total := !total + (moves !next !current);
-      current := !next
-  ) list;
-  !total
-
+  list |> List.fold_left (
+    fun (current, total) line -> 
+      let next = get_index line colours in
+      (next, total + (moves next current))
+  ) (0, 0) |> snd
+  
 let part1 input =
   let lines = parse input in
   total_moves lines
